@@ -48,6 +48,53 @@ if ($section === 'activity-logs') {
     $sessions = $stmt->fetchAll(PDO::FETCH_ASSOC);
 }
 
+if($action==='export'){
+    if($section=== 'activity-logs'){
+
+    $stmt = $pdo->query("
+    SELECT *
+    FROM activity_logs
+    ORDER BY activity_log_created_at DESC
+    ");
+
+    $row = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
+    logActivity(
+        $pdo,
+        $_SESSION['user_id'],
+        $_SESSION['user_email'],
+        'export_activity_logs',
+        'success'
+    );
+
+    foreach($row as $r){
+        $r['session_id'] = $r['activity_end'] ?? 'Active';
+
+        if ($r['session_duration'] !== null) {
+            $s = (int) $r['session_duration'];
+            $hours = floor($s / 3600);
+            $minutes = floor(($s % 3600) / 60);
+            $seconds = $s % 60;
+            $r['session_duration'] = sprintf(
+                '%02d hr %02d min %02d sec',
+                $hours,
+                $minutes,
+                $seconds
+            );
+        } else {
+            $r['session_duration'] = 'Active';
+        }
+    }
+
+    exportCsv(
+        'activity_logs',
+        ['Record ID', 'User ID', 'Username', 'Email', 
+        'Role', 'Session Start', 'Session End', 'Session Duration',
+        ],
+        $row
+        );
+    }
+}
 ?>
 
 <!DOCTYPE html>
@@ -80,7 +127,10 @@ if ($section === 'activity-logs') {
 
     <?php if ($section === 'activity-logs'): ?>
 
-        <h4>Activity Logs</h4>
+        <h4>Activity Logs
+            <a href="index.php?section=activity-logs&amp;action=export">Export CSV</a>
+        </h4>
+        
 
         <table id="activityTable" class="table table-bordered table-sm">
 
@@ -146,7 +196,9 @@ if ($section === 'activity-logs') {
 
     <?php if ($section === 'user-sessions'): ?>
 
-        <h4>User Sessions</h4>
+        <h4>User Sessions
+             <a href="index.php?section=user-sessions&amp;action=export">Export CSV</a>
+        </h4>
 
         <table id="sessionTable" class="table table-bordered table-sm">
 

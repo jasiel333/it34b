@@ -1,0 +1,8 @@
+{
+    "name": "jasiel/it34b",
+    "description": "IT34B Project",
+    "type": "project",
+    "require": {
+        "vlucas/phpdotenv": "^5.8"
+    }
+}

@@ -67,7 +67,7 @@ if($_SERVER['REQUEST_METHOD'] === 'POST'){
            required>
     <br>
     <br>
-    <label>Password:</label>c:\xampp\mysql\backup\mysql
+    <label>Password:</label>
     <input type="password" 
            name="password" 
            required>

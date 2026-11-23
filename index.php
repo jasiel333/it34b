@@ -61,15 +61,13 @@ if($_SERVER['REQUEST_METHOD'] === 'POST'){
 <form method="POST" action="<?= BASE_URL ?>/index.php">
     <label>Username or Email:</label>
 
-    <input type="hidden"  name="csrf_token" 
-    value="<?= htmlspecialchars(generateCsrfToken()) ?>">
 
     <input type="text" 
            name="login" 
            required>
     <br>
     <br>
-    <label>Password:</label>
+    <label>Password:</label>c:\xampp\mysql\backup\mysql
     <input type="password" 
            name="password" 
            required>

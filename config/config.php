@@ -4,7 +4,7 @@ error_reporting(E_ALL);
 ini_set('display_errors', 1);
 
 session_start();
-
+require_once __DIR__ . './vendor/autoload.php';
 require_once __DIR__ . '/../functions/redirect.php';
 require_once __DIR__ . '/../functions/auth.php';
 require_once(__DIR__ . '/../functions/activity.php');
@@ -15,7 +15,7 @@ require_once(__DIR__ . '/../functions/csv.php');
 define('BASE_URL', 'http://localhost/it34b/');
 
 define('DB_HOST', '127.0.0.1');
-define('DB_PORT', '3307');
+define('DB_PORT', '3306');
 define('DB_NAME', 'it34b');
 define('DB_USER', 'root');
 define('DB_PASS', '');

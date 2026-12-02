@@ -3,6 +3,7 @@
     "description": "IT34B Project",
     "type": "project",
     "require": {
-        "vlucas/phpdotenv": "^5.8"
+        "vlucas/phpdotenv": "^5.8",
+        "google/apiclient": "^2.20"
     }
 }

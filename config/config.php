@@ -5,14 +5,14 @@ ini_set('display_errors', 1);
 
 session_start();
                 
-require_once __DIR__ . '/../functions/redirect.php';
-require_once __DIR__ . '/../functions/auth.php';
+require_once(__DIR__ . '/../functions/redirect.php');
+require_once(__DIR__ . '/../functions/auth.php');
 require_once(__DIR__ . '/../functions/activity.php');
 require_once(__DIR__ . '/../functions/session.php');
 require_once(__DIR__ . '/../functions/csrf.php');
 require_once(__DIR__ . '/../functions/csv.php');
 
-require_once __DIR__ . '/vendor/autoload.php';
+require_once(__DIR__ . '/../vendor/autoload.php');
 $dotenv = Dotenv\Dotenv::createImmutable(__DIR__ . '/../');
 $dotenv->load();
 

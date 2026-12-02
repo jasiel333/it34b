@@ -2,7 +2,7 @@
 require_once 'config/config.php';
 
 if(isset($_SESSION['user_id'])){
-    header('Location ' . BASE_URL . '/app/' . $_SESSION['user_role'] . '/index.php');
+    header('Location: ' . BASE_URL . '/app/' . $_SESSION['user_role'] . '/index.php');
     exit;
 }
 
@@ -59,6 +59,9 @@ if($_SERVER['REQUEST_METHOD'] === 'POST'){
 <body>
     
 <form method="POST" action="<?= BASE_URL ?>/index.php">
+      <input type="hidden"
+           name="csrf_token"
+           value="<?= htmlspecialchars(generateCsrfToken()) ?>">
     <label>Username or Email:</label>
 
 
@@ -74,6 +77,7 @@ if($_SERVER['REQUEST_METHOD'] === 'POST'){
     <br><br>
     <button type="submit">Sign In</button>
 </form>
+
 
 <?php if ($error !== ''): ?>
     <p style="color: red;">
